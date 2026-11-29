@@ -1,7 +1,7 @@
 {
  "format": "biblioteca-backup",
  "schemaVersion": "0002_sign_in",
- "exportedAt": "2026-11-22T11:16:29.705Z",
+ "exportedAt": "2026-11-29T11:53:00.781Z",
  "counts": {
   "users": 3,
   "rooms": 4,
