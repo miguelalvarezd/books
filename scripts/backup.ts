@@ -2,7 +2,7 @@ import "./env";
 /**
  * Writes a full backup of DATABASE_URL to a JSON file.
  *   npm run db:backup -- backups/2026-11-10.json
- * Used by the weekly GitHub Action (.github/workflows/backup.yml).
+ * Used by the monthly GitHub Action (.github/workflows/backup.yml).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
