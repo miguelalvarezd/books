@@ -73,9 +73,9 @@ Google and email can be on at the same time.
 - *Libros (CSV)* and *Préstamos (CSV)*: semicolon-separated with accents preserved; they open directly in Excel (Spanish settings) and Google Sheets. Anyone signed in can download them.
 - *Copia de seguridad completa (JSON)*: everything (books, places, themes, loans, history, family). Admins only, because it includes email addresses. Sign-in sessions are never included.
 
-**Automatic, every week:** `.github/workflows/backup.yml` runs every Sunday and commits `backups/<date>.json` (plus `backups/latest.json`) to the `backups` branch of this private repo.
+**Automatic, every month:** `.github/workflows/backup.yml` runs on the 1st of each month and commits `backups/<date>.json` (plus `backups/latest.json`) to the `backups` branch of this private repo.
 1. GitHub → repo **Settings → Secrets and variables → Actions → New repository secret**: name `DATABASE_URL`, value = the Neon connection string.
-2. **Actions → Weekly backup → Run workflow** once to check it works. GitHub emails you if a run fails.
+2. **Actions → Monthly backup → Run workflow** once to check it works. GitHub emails you if a run fails.
 
 **Restoring** (e.g. into a new Neon project):
 

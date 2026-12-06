@@ -1,11 +1,11 @@
-# Weekly backup of the whole library to the `backups` branch of this (private) repo.
+# Monthly backup of the whole library to the `backups` branch of this (private) repo.
 # Needs one repository secret: DATABASE_URL (Settings → Secrets and variables → Actions).
 # Run it by hand any time from the Actions tab ("Run workflow").
-name: Weekly backup
+name: Monthly backup
 
 on:
   schedule:
-    - cron: "17 3 * * 0" # Sundays 03:17 UTC
+    - cron: "17 3 1 * *" # 1st of each month, 03:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
           else
             git worktree add --detach bk
             cd bk && git switch --orphan backups
-            printf '# Library backups\n\nOne file per week, written by .github/workflows/backup.yml on main.\nRestore with `npm run db:restore -- backups/<date>.json` (see docs/DEPLOY.md).\n' > README.md
+            printf '# Library backups\n\nOne file per month, written by .github/workflows/backup.yml on main.\nRestore with `npm run db:restore -- backups/<date>.json` (see docs/DEPLOY.md).\n' > README.md
           fi
           mkdir -p backups
           cp /tmp/backup.json "backups/$day.json"
